@@ -1,0 +1,18 @@
+import requests
+
+def test_create_user():
+    url = "https://jsonplaceholder.typicode.com/users"
+
+    payload = {
+        "name": "Ilia",
+        "job": "QA Engineer"
+    }
+
+    response = requests.post(url, json=payload)
+
+    assert response.status_code == 201
+
+    data = response.json()
+
+    assert data["name"] == "Ilia"
+    assert data["job"] == "QA Engineer"
